@@ -308,7 +308,7 @@ test("every action in the workflows is ours or pinned to a commit", () => {
   assert.doesNotMatch(read(".github/workflows/installer.yml"), /: write/);
 });
 
-test("dependabot ignores only windows-sys majors and the tauri / @tauri-apps/api pair", () => {
+test("dependabot runs monthly and ignores only windows-sys majors and the tauri / @tauri-apps/api pair", () => {
   // Every ignored name, in order. A new one (say the updater plugin) would hide
   // its updates, so it has to be added here on purpose (PLAN, "Dependabot").
   const ignored = [...read(".github/dependabot.yml").matchAll(/- dependency-name: "?([^"\s]+)"?\n\s+update-types: \[([^\]]*)\]/g)]
@@ -320,6 +320,9 @@ test("dependabot ignores only windows-sys majors and the tauri / @tauri-apps/api
     `@tauri-apps/api: ${both}`,
   ]);
   assert.equal(read(".github/dependabot.yml").match(/dependency-name/g)?.length, 3);
+  // Version updates monthly (Charan, 2026-12-09); security is W15's weekly run.
+  const intervals = [...read(".github/dependabot.yml").matchAll(/interval: (\w+)/g)].map((m) => m[1]);
+  assert.deepEqual(intervals, ["monthly", "monthly", "monthly"]);
   // `versions:` or `allow:` would hide more than these lines show.
   assert.doesNotMatch(read(".github/dependabot.yml"), /^\s*(versions|allow):/m);
 });
