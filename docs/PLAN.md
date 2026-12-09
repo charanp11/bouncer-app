@@ -5801,9 +5801,12 @@ job from 2026-12-04:
   clean exit 0), so it can't turn into an allow; in the app it would lose
   the card.
 - pin-project-lite 0.2.17 was yanked.
+- While this PR's first CI ran (2026-12-09), serde, serde_core and
+  serde_derive 1.0.229 were yanked too.
 
-Fixed with `cargo update -p serde_json -p pin-project-lite` (1.0.157,
-0.2.19): a lockfile bump, no new crate. As before, `cssparser-macros` moved
+Fixed with `cargo update -p serde_json -p pin-project-lite -p serde -p
+serde_core -p serde_derive` (serde_json 1.0.157, pin-project-lite 0.2.19,
+serde 1.0.230): a lockfile bump, no new crate. As before, `cssparser-macros` moved
 from `syn` 3 back to `syn` 2 on the re-resolve; harmless.
 
 Dependabot (Charan asked why it opens PRs "for no reason"): it checks every
