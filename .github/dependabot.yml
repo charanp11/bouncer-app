@@ -4,6 +4,16 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # The relay's own Windows API crate: moved by hand when it needs
+      # something new, not on every windows-rs release.
+      - dependency-name: windows-sys
+        update-types: [version-update:semver-major]
+      # The tauri crate and @tauri-apps/api must share a minor version (the
+      # build refuses a mismatch); Dependabot bumps them in separate PRs, so
+      # their minor bumps are done by hand, together. Patches still come.
+      - dependency-name: tauri
+        update-types: [version-update:semver-major, version-update:semver-minor]
     groups:
       cargo:
         update-types: [minor, patch]
@@ -11,6 +21,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # See the cargo entry: bumped by hand together with the tauri crate.
+      - dependency-name: "@tauri-apps/api"
+        update-types: [version-update:semver-major, version-update:semver-minor]
     groups:
       npm:
         update-types: [minor, patch]

@@ -307,3 +307,17 @@ test("every action in the workflows is ours or pinned to a commit", () => {
   }
   assert.doesNotMatch(read(".github/workflows/installer.yml"), /: write/);
 });
+
+test("dependabot ignores only windows-sys majors and the tauri / @tauri-apps/api pair", () => {
+  // Every ignored name, in order. A new one (say the updater plugin) would hide
+  // its updates, so it has to be added here on purpose (PLAN, "Dependabot").
+  const ignored = [...read(".github/dependabot.yml").matchAll(/- dependency-name: "?([^"\s]+)"?\n\s+update-types: \[([^\]]*)\]/g)]
+    .map((m) => `${m[1]}: ${m[2]}`);
+  const both = "version-update:semver-major, version-update:semver-minor";
+  assert.deepEqual(ignored, [
+    "windows-sys: version-update:semver-major",
+    `tauri: ${both}`,
+    `@tauri-apps/api: ${both}`,
+  ]);
+  assert.equal(read(".github/dependabot.yml").match(/dependency-name/g)?.length, 3);
+});
