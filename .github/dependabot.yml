@@ -3,7 +3,7 @@ updates:
   - package-ecosystem: cargo
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     ignore:
       # The relay's own Windows API crate: moved by hand when it needs
       # something new, not on every windows-rs release.
@@ -20,7 +20,7 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     ignore:
       # See the cargo entry: bumped by hand together with the tauri crate.
       - dependency-name: "@tauri-apps/api"
@@ -31,7 +31,7 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
       actions:
         patterns: ["*"]
