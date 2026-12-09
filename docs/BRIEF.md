@@ -227,7 +227,8 @@ In the order they appear:
 - **Dependabot** checks cargo, npm and GitHub Actions every week and opens
   a PR for anything newer. It skips three things: windows-sys majors, and
   minor bumps of the `tauri` crate and `@tauri-apps/api`, which have to move
-  together (the build refuses a mismatch), so they're bumped by hand.
+  together (the build refuses a mismatch), so they're bumped by hand, even
+  for a security fix (the advisory checks still flag them).
 - **Every release's hand checks:** the update from the previous version
   through the updater, the version in Settings, plus TESTS "Phase 9 hand
   checks".
