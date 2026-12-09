@@ -5794,10 +5794,12 @@ job from 2026-12-04:
 - RUSTSEC-2026-0649 (deserializing `RawValue` from a map skips validation)
   and RUSTSEC-2026-0650 (parsing a `Value` from untrusted input can overflow
   the stack), serde_json 1.0.154. Bouncer has no `RawValue`, but the relay
-  does parse the agent's hook input into a `Value` (`relay/src/main.rs`), so
-  0650 is reachable in principle. A stack overflow aborts the relay with
-  nothing printed, so it can't turn into an allow (security rule 1), but it
-  would lose the card.
+  and the app parse agent input into a `Value` (`relay/src/main.rs`; in core
+  `ask.rs`, `ipc.rs`, `chat.rs`), so 0650 is reachable in principle (the
+  default depth limit of 128 is on). In the relay, a stack overflow aborts
+  it before anything is printed on stdout (a non-zero exit, not rule 1's
+  clean exit 0), so it can't turn into an allow; in the app it would lose
+  the card.
 - pin-project-lite 0.2.17 was yanked.
 
 Fixed with `cargo update -p serde_json -p pin-project-lite` (1.0.157,
@@ -5816,9 +5818,11 @@ week and opens a PR for anything newer. Two kinds can't help:
   Only `tauri` itself: the plugins version on their own, and the updater
   plugin's bumps must keep showing.
 
-A frontend test pins the ignore list (TESTS W16), so a new ignore is never
-added by accident. Ignores are for version updates; the weekly advisories
-run still catches an advisory in an ignored crate.
+A frontend test pins the ignore list and refuses any `versions:` or
+`allow:` key (TESTS W16), so nothing more is hidden by accident. Ignores also
+stop Dependabot's security PRs for those bumps. An advisory in `tauri` or
+windows-sys still fails the weekly advisories run and every PR's `deny` job;
+one in `@tauri-apps/api` fails every PR's `npm-audit` job.
 
 ## Phase 8 — Music (~1 week)
 
