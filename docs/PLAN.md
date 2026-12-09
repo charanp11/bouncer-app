@@ -5787,6 +5787,39 @@ failed every PR's `check` job from 2026-11-13, Dependabot's included.
 `remote` is rewritten with the same behaviour: the network-drive lookup is
 still only made when the path isn't already a `\\` or `//` path.
 
+### serde_json advisories and Dependabot's ignores (2026-12-09)
+
+The weekly advisories run (2026-12-07) failed, and so did every PR's `deny`
+job from 2026-12-04:
+- RUSTSEC-2026-0649 (deserializing `RawValue` from a map skips validation)
+  and RUSTSEC-2026-0650 (parsing a `Value` from untrusted input can overflow
+  the stack), serde_json 1.0.154. Bouncer has no `RawValue`, but the relay
+  does parse the agent's hook input into a `Value` (`relay/src/main.rs`), so
+  0650 is reachable in principle. A stack overflow aborts the relay with
+  nothing printed, so it can't turn into an allow (security rule 1), but it
+  would lose the card.
+- pin-project-lite 0.2.17 was yanked.
+
+Fixed with `cargo update -p serde_json -p pin-project-lite` (1.0.157,
+0.2.19): a lockfile bump, no new crate. As before, `cssparser-macros` moved
+from `syn` 3 back to `syn` 2 on the re-resolve; harmless.
+
+Dependabot (Charan asked why it opens PRs "for no reason"): it checks every
+week and opens a PR for anything newer. Two kinds can't help:
+- **windows-sys majors** (#91, 0.61 → 0.101): the relay needs nothing new,
+  and it would add a third windows-sys to the tree. Ignored; moved by hand
+  when needed.
+- **`@tauri-apps/api` minors without the `tauri` crate** (#92): Tauri's build
+  refuses a different minor on each side, and Dependabot's npm and cargo
+  runs are separate, so the PR can never pass. Both sides' minors are
+  ignored and bumped by hand together (as #88 did); patches still come.
+  Only `tauri` itself: the plugins version on their own, and the updater
+  plugin's bumps must keep showing.
+
+A frontend test pins the ignore list (TESTS W16), so a new ignore is never
+added by accident. Ignores are for version updates; the weekly advisories
+run still catches an advisory in an ignored crate.
+
 ## Phase 8 — Music (~1 week)
 
 Roadmap e: within the motion and CPU budget.

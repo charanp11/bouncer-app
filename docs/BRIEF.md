@@ -224,6 +224,10 @@ In the order they appear:
   and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`; the public key is in the app's
   config (`tauri.conf.json`). The installer itself isn't
   code-signed yet (SmartScreen warns; SignPath Foundation planned).
+- **Dependabot** checks cargo, npm and GitHub Actions every week and opens
+  a PR for anything newer. It skips three things: windows-sys majors, and
+  minor bumps of the `tauri` crate and `@tauri-apps/api`, which have to move
+  together (the build refuses a mismatch), so they're bumped by hand.
 - **Every release's hand checks:** the update from the previous version
   through the updater, the version in Settings, plus TESTS "Phase 9 hand
   checks".
@@ -400,9 +404,9 @@ published.
   so. Redaction works by patterns and can miss a password written in plain
   words: read the preview. Codex's format was checked on local test-model
   sessions only. Copilot's isn't checked; Cursor gives no transcript.
-- Open: Dependabot #57 (the updater plugin leaves its pinned 2.13.3) waits
-  for a release with a full updater test (installed 0.10.1 → new version →
-  the version after).
+- Open: the updater plugin is now 2.14.1; the next release needs the full
+  updater test (installed old → new → the version after), planned for the
+  Mac visit.
 - Open: the Narrator / VoiceOver checks (with the Mac release).
 
 ## 11. Roadmap
