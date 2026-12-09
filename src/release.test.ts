@@ -320,4 +320,6 @@ test("dependabot ignores only windows-sys majors and the tauri / @tauri-apps/api
     `@tauri-apps/api: ${both}`,
   ]);
   assert.equal(read(".github/dependabot.yml").match(/dependency-name/g)?.length, 3);
+  // `versions:` or `allow:` would hide more than these lines show.
+  assert.doesNotMatch(read(".github/dependabot.yml"), /^\s*(versions|allow):/m);
 });
