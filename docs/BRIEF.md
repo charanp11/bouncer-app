@@ -224,8 +224,9 @@ In the order they appear:
   and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`; the public key is in the app's
   config (`tauri.conf.json`). The installer itself isn't
   code-signed yet (SmartScreen warns; SignPath Foundation planned).
-- **Dependabot** checks cargo, npm and GitHub Actions every week and opens
-  a PR for anything newer. It skips three things: windows-sys majors, and
+- **Dependabot** checks cargo, npm and GitHub Actions once a month and
+  opens a PR for anything newer (security is checked weekly and on every PR
+  by the advisories, `deny` and `npm-audit` checks). It skips three things: windows-sys majors, and
   minor bumps of the `tauri` crate and `@tauri-apps/api`, which have to move
   together (the build refuses a mismatch), so they're bumped by hand, even
   for a security fix (the advisory checks still flag them).
