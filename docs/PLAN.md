@@ -5827,6 +5827,15 @@ stop Dependabot's security PRs for those bumps. An advisory in `tauri` or
 windows-sys still fails the weekly advisories run and every PR's `deny` job;
 one in `@tauri-apps/api` fails every PR's `npm-audit` job.
 
+### Dependabot monthly (Charan, 2026-12-09)
+
+Weekly version updates meant about three PRs a week, most of them small
+bumps nobody needed that week. Security doesn't depend on them: the weekly
+advisories run and every PR's `deny` and `npm-audit` jobs fail on an
+advisory or a yanked crate (as serde_json and serde did). Cargo, npm and
+GitHub Actions are now `interval: monthly`; the advisories run stays weekly.
+Pinned in TESTS W16.
+
 ## Phase 8 — Music (~1 week)
 
 Roadmap e: within the motion and CPU budget.
